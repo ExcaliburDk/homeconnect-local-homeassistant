@@ -243,3 +243,26 @@ def test_helpers_sse_diagnostics_and_hob_safety(monkeypatch):
     assert "hc_local_2_interior_light" in unique_ids
     assert "hc_local_2_setpoint_temp" in unique_ids
     assert "hc_local_2_meatprobe_target" in unique_ids
+
+
+def test_brand_assets_valid_png_and_dimensions():
+    import struct
+
+    brand_dir = COMP / "brand"
+    for fname, exp_w, exp_h in (("icon.png", 256, 256), ("icon@2x.png", 512, 512)):
+        data = (brand_dir / fname).read_bytes()
+        assert data[:8] == b"\x89PNG\r\n\x1a\n"
+        w, h = struct.unpack(">II", data[16:24])
+        assert (w, h) == (exp_w, exp_h)
+
+    for fname, min_h, max_h in (
+        ("logo.png", 128, 256),
+        ("logo@2x.png", 256, 512),
+        ("dark_logo.png", 128, 256),
+        ("dark_logo@2x.png", 256, 512),
+    ):
+        data = (brand_dir / fname).read_bytes()
+        assert data[:8] == b"\x89PNG\r\n\x1a\n"
+        w, h = struct.unpack(">II", data[16:24])
+        assert min_h <= h <= max_h
+        assert w > h
