@@ -1,0 +1,97 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Home Connect Local Server",
+        "description": "Enter the host IP and port of your Home Connect Local Server container (default port 5002).",
+        "data": {
+          "ip_address": "Server IP Address",
+          "port": "Port",
+          "update_interval": "Fallback Poll Interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to Home Connect Local Server.",
+      "not_homeconnect_local": "Target server does not identify as Home Connect Local."
+    },
+    "abort": {
+      "already_configured": "This Home Connect Local Server is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Home Connect Local Options",
+        "data": {
+          "ip_address": "Server IP Address",
+          "port": "Port",
+          "update_interval": "Fallback Poll Interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect to Home Connect Local Server.",
+      "not_homeconnect_local": "Target server does not identify as Home Connect Local."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "server_status": { "name": "Server Status" },
+      "server_version": { "name": "Server Version" },
+      "server_appliances": { "name": "Appliances" },
+      "server_connected_appliances": { "name": "Connected Appliances" },
+      "operation_state": { "name": "Operation State" },
+      "program": { "name": "Program" },
+      "remaining_time": { "name": "Remaining Time" },
+      "elapsed_time": { "name": "Elapsed Time" },
+      "finish_time": { "name": "Finish Time" },
+      "progress": { "name": "Progress" },
+      "current_temperature": { "name": "Current Temperature" },
+      "target_temperature": { "name": "Target Temperature" },
+      "meatprobe_temperature": { "name": "Meat Probe Temperature" },
+      "total_runs": { "name": "Total Runs" },
+      "total_runtime": { "name": "Total Runtime" },
+      "host": { "name": "Host IP" },
+      "haid": { "name": "haId" },
+      "connection_type": { "name": "Transport" }
+    },
+    "binary_sensor": {
+      "server_connected": { "name": "Server Connected" },
+      "online": { "name": "Online" },
+      "running": { "name": "Running" },
+      "door": { "name": "Door" },
+      "remote_start_allowed": { "name": "Remote Start Allowed" },
+      "active_alert": { "name": "Active Alert" },
+      "communication_error": { "name": "Communication Error" },
+      "wipe_protection": { "name": "Wipe Protection" },
+      "meatprobe_plugged": { "name": "Meat Probe Plugged" }
+    },
+    "switch": {
+      "power": { "name": "Power" },
+      "child_lock": { "name": "Child Lock" },
+      "fast_preheat": { "name": "Fast Pre-Heat" }
+    },
+    "number": {
+      "setpoint_temperature": { "name": "Target Temperature" },
+      "duration_minutes": { "name": "Duration" },
+      "delayed_start_minutes": { "name": "Delayed Start" },
+      "kitchen_timer_minutes": { "name": "Kitchen Timer" },
+      "meatprobe_target": { "name": "Meat Probe Target" }
+    },
+    "select": {
+      "selected_program": { "name": "Program" },
+      "bridge_zones": { "name": "Bridge Zones" }
+    },
+    "button": {
+      "refresh": { "name": "Refresh" },
+      "acknowledge_event": { "name": "Acknowledge Alert" },
+      "start": { "name": "Start Program" },
+      "pause": { "name": "Pause Program" },
+      "stop": { "name": "Stop Program" }
+    },
+    "light": {
+      "interior_light": { "name": "Interior Light" }
+    }
+  }
+}

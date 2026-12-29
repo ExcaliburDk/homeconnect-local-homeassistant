@@ -1,0 +1,43 @@
+set_feature:
+  name: Set Appliance Feature
+  description: Write a safe feature, setting, or option value via Home Connect Local Server.
+  fields:
+    device_id:
+      name: Device ID
+      description: Numeric Home Connect Local device_id (e.g. 1 or 2).
+      required: true
+      selector:
+        number:
+          min: 1
+          mode: box
+    feature:
+      name: Feature Name or UID
+      description: Full BSH feature identifier (e.g. Cooking.Oven.Option.FastPreHeat or BSH.Common.Setting.AlarmClock).
+      required: true
+      selector:
+        text:
+    value:
+      name: Value
+      description: Target value (boolean, number, or enum string).
+      required: true
+      selector:
+        text:
+
+select_program:
+  name: Select Oven Program
+  description: Select a program on a non-hob appliance via Home Connect Local Server.
+  fields:
+    device_id:
+      name: Device ID
+      description: Numeric Home Connect Local device_id (e.g. 2).
+      required: true
+      selector:
+        number:
+          min: 1
+          mode: box
+    program:
+      name: Program Name
+      description: Full BSH program name (e.g. Cooking.Oven.Program.HeatingMode.HotAir).
+      required: true
+      selector:
+        text:
